@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { current, ADVERTISE_EMAIL } from "@/data/sponsor";
+import { SITE_NAME } from "@/lib/site";
 
 /**
  * A single tasteful, clearly-labelled ad slot. Renders the configured sponsor
@@ -47,7 +48,7 @@ export default function SponsorSlot() {
             </p>
           </div>
           <a
-            href={`mailto:${ADVERTISE_EMAIL}?subject=Advertising on Dataroma Global`}
+            href={`mailto:${ADVERTISE_EMAIL}?subject=Advertising on ${SITE_NAME}`}
             className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-line px-4 py-2 text-sm font-medium text-fg-soft transition-colors hover:border-gold/40 hover:text-gold-soft sm:self-auto"
           >
             Advertise here

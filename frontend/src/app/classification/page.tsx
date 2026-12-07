@@ -7,7 +7,7 @@ import Reveal from "@/components/Reveal";
 export const metadata: Metadata = {
   title: "Classification",
   description:
-    "How Dataroma Global classifies businesses — ten business-model buckets above a custom industry map, deliberately not GICS.",
+    "How Beyond13F classifies businesses — ten business-model buckets above a custom industry map, deliberately not GICS.",
 };
 
 /** The ten buckets, in display order, each with the question it answers. */

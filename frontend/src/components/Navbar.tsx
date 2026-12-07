@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SITE_NAME } from "@/lib/site";
 import { Landmark } from "lucide-react";
 
 export default function Navbar() {
@@ -16,7 +17,7 @@ export default function Navbar() {
             <Landmark size={14} aria-hidden="true" />
           </span>
           <span className="font-display text-lg font-semibold tracking-tight">
-            Dataroma Global
+            {SITE_NAME}
           </span>
         </Link>
         <div className="ml-auto flex items-center gap-5 text-sm text-fg-soft">

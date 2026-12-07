@@ -4,7 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Analytics from "@/components/Analytics";
-import { SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -22,11 +22,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(`${SITE_URL}/`),
   openGraph: {
     type: "website",
-    siteName: "Dataroma Global",
+    siteName: SITE_NAME,
   },
   title: {
-    default: "Dataroma Global — Follow the World's Greatest Investors",
-    template: "%s — Dataroma Global",
+    default: `${SITE_NAME} — Follow the World's Greatest Investors`,
+    template: `%s — ${SITE_NAME}`,
   },
   description:
     "Institutional-grade research tracking the portfolio holdings and trading activity of legendary international investors and hedge fund managers.",
