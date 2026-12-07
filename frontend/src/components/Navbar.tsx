@@ -26,6 +26,9 @@ export default function Navbar() {
           <Link href="/activity" className="transition-colors hover:text-fg">
             Activity
           </Link>
+          <Link href="/news" className="transition-colors hover:text-fg">
+            News
+          </Link>
           <Link href="/rankings" className="transition-colors hover:text-fg">
             Rankings
           </Link>

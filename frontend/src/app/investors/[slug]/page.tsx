@@ -9,7 +9,8 @@ import TierBadge from "@/components/TierBadge";
 import SectorBar from "@/components/SectorBar";
 import { rollUpModels, investorActivity } from "@/lib/data";
 import ActivityHistory from "@/components/ActivityHistory";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { investorNews, formatNewsDate, NEWS_TYPE_LABEL } from "@/lib/news";
 
 export function generateStaticParams() {
   return investors.map((inv) => ({ slug: inv.slug }));
@@ -270,6 +271,46 @@ export default async function InvestorPage({
           subtitle="Every filing we hold · impact = share of the portfolio bought or sold"
         />
       </Reveal>
+
+      {/* Letters, interviews and talks — links out to the original source */}
+      {investorNews(investor.slug).length > 0 && (
+        <Reveal delay={140}>
+          <section className="mt-8 overflow-hidden rounded-2xl border border-line bg-surface/60">
+            <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line px-6 py-4">
+              <h2 className="font-display text-lg font-semibold text-fg">
+                In their own words
+              </h2>
+              <Link href="/news" className="text-xs text-fg-faint hover:text-gold-soft">
+                All letters and interviews
+              </Link>
+            </div>
+            <ul>
+              {investorNews(investor.slug).map((n) => (
+                <li
+                  key={n.url}
+                  className="flex flex-col gap-1 border-b border-line/50 px-6 py-3 text-sm last:border-0 sm:flex-row sm:items-baseline sm:gap-6"
+                >
+                  <span className="w-28 shrink-0 text-xs text-fg-faint">
+                    {formatNewsDate(n)}
+                  </span>
+                  <a
+                    href={n.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex min-w-0 flex-1 items-start gap-1.5 font-medium text-fg hover:text-gold-soft"
+                  >
+                    <span>{n.title}</span>
+                    <ArrowUpRight size={14} className="mt-1 shrink-0 text-fg-faint" aria-hidden="true" />
+                  </a>
+                  <span className="shrink-0 text-xs text-fg-faint">
+                    {NEWS_TYPE_LABEL[n.type]} · {n.source}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </Reveal>
+      )}
     </div>
   );
 }
