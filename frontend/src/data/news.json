@@ -1,5 +1,27 @@
 [
   {
+    "date": "2026-12-02",
+    "date_precision": "day",
+    "title": "Read Berkshire's Statement and Greg Abel's Tribute to Buffett",
+    "type": "news",
+    "investor_slug": null,
+    "person": "Warren Buffett",
+    "source": "Bloomberg",
+    "url": "https://www.bloomberg.com/news/articles/2026-12-02/read-berkshire-s-statement-and-greg-abel-s-tribute-to-buffett",
+    "paywalled": true,
+    "note": "Berkshire's statement on Warren Buffett's death, with Greg Abel's tribute."
+  },
+  {
+    "date": "2026-12-01",
+    "date_precision": "day",
+    "title": "Bill Ackman on posting, Jensen Huang, and his own future",
+    "type": "interview",
+    "investor_slug": "pershing-square",
+    "person": "Bill Ackman",
+    "source": "Semafor",
+    "url": "https://www.semafor.com/article/12/01/2026/bill-ackman-on-posting-jensen-huang-and-his-own-future"
+  },
+  {
     "date": "2026-11-10",
     "date_precision": "day",
     "title": "Chris Hohn's TCI continues to recover following record-breaking 2025",
