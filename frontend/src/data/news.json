@@ -455,5 +455,51 @@
   "url": "https://www.nbim.no/en/news-and-insights/podcast/2026/john-armitage-how-he-invests-building-egerton-and-what-worries-him-about-ai/",
   "note": "A rare long interview: three decades at Egerton, how he sizes and sells, and where AI could hurt.",
   "added": "2026-12-10"
+ },
+ {
+  "date": "2026-12-08",
+  "title": "Break the Playbook with Gavin Baker",
+  "type": "interview",
+  "investor_slug": "atreides-management",
+  "person": "Gavin Baker",
+  "source": "Morgan Stanley Derivatives",
+  "url": "https://www.youtube.com/watch?v=fdZFcKp4fpA",
+  "video": "fdZFcKp4fpA",
+  "note": "Full conversation with Iliana Bouzali: why higher rates and shortages of wafers and power keep AI from becoming a bubble, the bear case argued against himself, and robots.",
+  "added": "2026-12-10"
+ },
+ {
+  "date": "2026-11-17",
+  "title": "Watch CNBC's full interview with Atreides Management CIO Gavin Baker",
+  "type": "interview",
+  "investor_slug": "atreides-management",
+  "person": "Gavin Baker",
+  "source": "CNBC",
+  "url": "https://www.cnbc.com/video/2026/11/17/watch-cnbcs-full-interview-with-atreides-management-cio-gavin-baker.html",
+  "note": "On Jensen Huang's resignation from Nvidia and the letter he wrote with Brad Gerstner asking the board for a slow, measured search for a successor.",
+  "added": "2026-12-10"
+ },
+ {
+  "date": "2026-11-10",
+  "title": "Rob's 2026 Postcard from China",
+  "type": "interview",
+  "investor_slug": "rv-capital",
+  "person": "Rob Vinall",
+  "source": "The Rob Vinall Podcast",
+  "url": "https://podcasts.apple.com/nz/podcast/robs-2026-postcard-from-china/id1548228664?i=1000801013988",
+  "note": "His own 21-minute podcast after a trip to China: how Chinese companies approach AI, trade-war noise, and why Tencent remains his favourite holding.",
+  "added": "2026-12-10"
+ },
+ {
+  "date": "2026-10-15",
+  "title": "Jensen Huang | Does AI Revenue Justify Capex, '27 AI Bottlenecks, Singularity, Open vs Closed & more",
+  "type": "interview",
+  "investor_slug": "altimeter-capital",
+  "person": "Brad Gerstner",
+  "source": "Bg2 Pod",
+  "url": "https://www.youtube.com/watch?v=eS7qQ3WJSrw",
+  "video": "eS7qQ3WJSrw",
+  "note": "Gerstner and Clark Tang press Nvidia's Jensen Huang on whether AI revenue can pay for the spending, and where the bottlenecks sit for 2027.",
+  "added": "2026-12-10"
  }
 ]
