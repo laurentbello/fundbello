@@ -354,25 +354,6 @@ export default function NewsExplorer({
 
   const reset = () => setShown(PAGE);
 
-  const rail = (active: boolean) =>
-    `flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left transition-colors disabled:cursor-default disabled:opacity-40 ${
-      active ? "bg-gold/10 text-gold-soft" : "text-fg-soft enabled:hover:bg-raised enabled:hover:text-fg"
-    }`;
-
-  // Show the person; fall back to the fund where a name is missing or shared.
-  const railName = (b: ManagerBook) =>
-    b.manager && books.filter((x) => x.manager === b.manager).length === 1
-      ? b.manager
-      : b.name;
-
-  // People on the page who are not one of the tracked managers.
-  const others = useMemo(() => {
-    const m = new Map<string, number>();
-    for (const n of items)
-      if (!n.investorSlug) m.set(n.person, (m.get(n.person) ?? 0) + 1);
-    return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0]));
-  }, [items]);
-
   return (
     <div>
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-line text-sm">
@@ -409,14 +390,14 @@ export default function NewsExplorer({
         </p>
       </div>
 
-      <div className="top-16 z-10 -mx-4 mt-4 lg:sticky flex flex-wrap items-center gap-3 bg-ink/90 px-4 py-3 backdrop-blur">
+      <div className="top-16 z-10 -mx-4 mt-4 lg:sticky flex flex-wrap items-center gap-3 border-b border-line/60 bg-ink px-4 py-3">
         <select
           value={who}
           onChange={(e) => {
             setWho(e.target.value);
             reset();
           }}
-          className="rounded-lg border border-line bg-surface px-3 py-1.5 text-sm text-fg lg:hidden"
+          className="rounded-lg border border-line bg-surface px-3 py-1.5 text-sm text-fg"
           aria-label="Investor"
         >
           <option value="all">All investors</option>
@@ -464,80 +445,8 @@ export default function NewsExplorer({
         />
       </div>
 
-      <div className="mt-4 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10">
-        <aside className="hidden lg:block">
-          <div className="sticky top-36 max-h-[calc(100vh-10rem)] overflow-y-auto pr-1 pb-4">
-            <p className="px-2 text-[11px] font-medium tracking-widest text-fg-faint uppercase">
-              Managers we track
-            </p>
-            <ul className="mt-2 text-sm">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setWho("all");
-                    reset();
-                  }}
-                  className={rail(who === "all")}
-                >
-                  Everyone
-                </button>
-              </li>
-              {books.map((b) => (
-                <li key={b.slug}>
-                  <button
-                    type="button"
-                    disabled={b.items === 0}
-                    onClick={() => {
-                      setWho(who === b.name ? "all" : b.name);
-                      reset();
-                    }}
-                    title={
-                      b.items === 0
-                        ? "Nothing published that we could link to at the source"
-                        : `Latest: ${monthLabel(b.latest ?? updated)}`
-                    }
-                    className={rail(who === b.name)}
-                  >
-                    <span className="truncate">{railName(b)}</span>
-                    <span className="ml-auto shrink-0 text-xs text-fg-faint tabular-nums">
-                      {b.items || "–"}
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-            {others.length > 0 && (
-              <>
-                <p className="mt-5 px-2 text-[11px] font-medium tracking-widest text-fg-faint uppercase">
-                  Also worth hearing
-                </p>
-                <ul className="mt-2 text-sm">
-                  {others.map(([name, count]) => (
-                    <li key={name}>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setWho(who === name ? "all" : name);
-                          reset();
-                        }}
-                        className={rail(who === name)}
-                      >
-                        <span className="truncate">{name}</span>
-                        <span className="ml-auto shrink-0 text-xs text-fg-faint tabular-nums">
-                          {count}
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
-          </div>
-        </aside>
-        <div className="min-w-0">
       {story && (
-        <section className="mt-4 overflow-hidden rounded-2xl border border-gold/30 bg-gradient-to-br from-gold/10 via-surface to-surface">
+        <section className="mt-6 overflow-hidden rounded-2xl border border-gold/30 bg-gradient-to-br from-gold/10 via-surface to-surface">
           <div className="px-6 pt-7 pb-5 sm:px-8">
             <p className="text-xs font-medium tracking-widest text-gold uppercase">
               {story.kicker}
@@ -688,8 +597,6 @@ export default function NewsExplorer({
           </button>
         </div>
       )}
-        </div>
-      </div>
     </div>
   );
 }
