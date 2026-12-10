@@ -2,4 +2,4 @@
 :HL["/fundbello/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/fundbello/_next/static/media/9d036f80216c14ee-s.p.3u4lli0-axodc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 1:[["children",{"s":"__PAGE__","h":128}]]
-0:{"b":"vYo0N2BsYEOqozbHWmUYe","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"DJE-6xg9CMLwa-uz-nx52","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

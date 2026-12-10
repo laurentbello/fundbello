@@ -4,4 +4,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"ruane-cunniff","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"investors","h":64,"c":"$Q2"}]]
-0:{"b":"vYo0N2BsYEOqozbHWmUYe","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"DJE-6xg9CMLwa-uz-nx52","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
