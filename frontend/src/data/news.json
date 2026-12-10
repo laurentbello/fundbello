@@ -22,15 +22,26 @@
     "url": "https://www.semafor.com/article/12/01/2026/bill-ackman-on-posting-jensen-huang-and-his-own-future"
   },
   {
-    "date": "2026-11-10",
+    "date": "2026-11-02",
     "date_precision": "day",
-    "title": "Chris Hohn's TCI continues to recover following record-breaking 2025",
-    "type": "news",
-    "investor_slug": "tci",
-    "person": "Sir Chris Hohn",
-    "source": "Hedgeweek",
-    "url": "https://hedgeweek.com/news/chris-hohns-tci-continues-to-recover-following-record-breaking-2025",
-    "note": "Performance update on TCI after a weak start to 2026."
+    "title": "Pershing Square Inc. — third quarter 2026 letter to shareholders",
+    "type": "letter",
+    "investor_slug": "pershing-square",
+    "person": "Bill Ackman",
+    "source": "Pershing Square Inc.",
+    "url": "https://pershingsquareinc.com/investor-relations/financial-reporting/",
+    "note": "Quarterly letter from Bill Ackman and Ryan Israel, with the results presentation."
+  },
+  {
+    "date": "2026-11-01",
+    "date_precision": "month",
+    "title": "A Memo From Howard Marks: A Layman Thinks About AI",
+    "type": "letter",
+    "investor_slug": null,
+    "person": "Howard Marks",
+    "source": "Oaktree Capital (hosted by Brookfield)",
+    "url": "https://www.brookfield.com/sites/default/files/documents/A%20Memo%20From%20Howard%20Marks_A%20Layman%20Thinks%20About%20AI.pdf",
+    "note": "Marks works through eleven questions on whether and how to invest in AI."
   },
   {
     "date": "2026-10-28",
@@ -229,17 +240,6 @@
     "url": "https://www.fundsmith.co.uk/media/4hcfd1pg/2025-fef-annual-letter-web.pdf"
   },
   {
-    "date": "2025-02-13",
-    "date_precision": "day",
-    "title": "Soroban Hedge Fund Founder Says the Future Is Long Only",
-    "type": "news",
-    "investor_slug": "soroban",
-    "person": "Eric Mandelblatt",
-    "source": "Bloomberg",
-    "url": "https://www.bloomberg.com/news/articles/2025-02-13/soroban-hedge-fund-founder-says-the-future-is-long-only",
-    "paywalled": true
-  },
-  {
     "date": "2026-01-01",
     "date_precision": "year",
     "title": "Berkshire Hathaway shareholder letters — the full archive",
@@ -251,16 +251,26 @@
     "classic": true
   },
   {
-    "date": "2021-01-01",
+    "date": "2026-01-01",
     "date_precision": "year",
-    "title": "Nomad Investment Partnership — the full collection of letters to partners",
+    "title": "Pershing Square Holdings — letters, presentations and reports",
     "type": "library",
-    "investor_slug": "igy",
-    "person": "Nick Sleep & Qais Zakaria",
-    "source": "IGY Foundation",
-    "url": "https://igyfoundation.org.uk/wp-content/uploads/2021/03/Full_Collection_Nomad_Letters_.pdf",
-    "classic": true,
-    "note": "Every letter from 2001 to 2013 in one file."
+    "investor_slug": "pershing-square",
+    "person": "Bill Ackman",
+    "source": "Pershing Square Holdings",
+    "url": "https://pershingsquareholdings.com/materials/",
+    "classic": true
+  },
+  {
+    "date": "2026-01-01",
+    "date_precision": "year",
+    "title": "Outperformance Matters — the Blue Whale Capital podcast",
+    "type": "library",
+    "investor_slug": "blue-whale",
+    "person": "Stephen Yiu",
+    "source": "Blue Whale Capital",
+    "url": "https://bluewhaleoutperformancematters.podbean.com/",
+    "classic": true
   },
   {
     "date": "2025-05-14",
@@ -275,6 +285,17 @@
     "note": "Nicolai Tangen interviews Hohn on what makes a great business and how TCI works."
   },
   {
+    "date": "2025-02-13",
+    "date_precision": "day",
+    "title": "Soroban Hedge Fund Founder Says the Future Is Long Only",
+    "type": "news",
+    "investor_slug": "soroban",
+    "person": "Eric Mandelblatt",
+    "source": "Bloomberg",
+    "url": "https://www.bloomberg.com/news/articles/2025-02-13/soroban-hedge-fund-founder-says-the-future-is-long-only",
+    "paywalled": true
+  },
+  {
     "date": "2024-12-05",
     "date_precision": "day",
     "title": "TIP680: Investing in Exceptional Businesses for the Long Run w/ Dev Kantesaria",
@@ -283,6 +304,17 @@
     "person": "Dev Kantesaria",
     "source": "The Investor's Podcast Network",
     "url": "https://theinvestorspodcast.com/episodes/investing-in-exceptional-businesses-for-the-long-run-dev-kantesaria",
+    "classic": true
+  },
+  {
+    "date": "2024-02-20",
+    "date_precision": "day",
+    "title": "#413 – Bill Ackman: Investing, Financial Battles, Harvard, DEI, X & Free Speech",
+    "type": "interview",
+    "investor_slug": "pershing-square",
+    "person": "Bill Ackman",
+    "source": "Lex Fridman Podcast",
+    "url": "https://lexfridman.com/bill-ackman-transcript/",
     "classic": true
   },
   {
@@ -297,15 +329,16 @@
     "classic": true
   },
   {
-    "date": "2024-02-20",
-    "date_precision": "day",
-    "title": "#413 – Bill Ackman: Investing, Financial Battles, Harvard, DEI, X & Free Speech",
-    "type": "interview",
-    "investor_slug": "pershing-square",
-    "person": "Bill Ackman",
-    "source": "Lex Fridman Podcast",
-    "url": "https://lexfridman.com/bill-ackman-transcript/",
-    "classic": true
+    "date": "2021-01-01",
+    "date_precision": "year",
+    "title": "Nomad Investment Partnership — the full collection of letters to partners",
+    "type": "library",
+    "investor_slug": "igy",
+    "person": "Nick Sleep & Qais Zakaria",
+    "source": "IGY Foundation",
+    "url": "https://igyfoundation.org.uk/wp-content/uploads/2021/03/Full_Collection_Nomad_Letters_.pdf",
+    "classic": true,
+    "note": "Every letter from 2001 to 2013 in one file."
   },
   {
     "date": "2019-06-18",
@@ -338,28 +371,6 @@
     "person": "Charlie Munger",
     "source": "GuruFocus (transcript)",
     "url": "https://www.gurufocus.com/news/235911/charlie-munger-on-the-psychology-of-human-misjudgment-part-1-",
-    "classic": true
-  },
-  {
-    "date": "2026-01-01",
-    "date_precision": "year",
-    "title": "Pershing Square Holdings — letters, presentations and reports",
-    "type": "library",
-    "investor_slug": "pershing-square",
-    "person": "Bill Ackman",
-    "source": "Pershing Square Holdings",
-    "url": "https://pershingsquareholdings.com/materials/",
-    "classic": true
-  },
-  {
-    "date": "2026-01-01",
-    "date_precision": "year",
-    "title": "Outperformance Matters — the Blue Whale Capital podcast",
-    "type": "library",
-    "investor_slug": "blue-whale",
-    "person": "Stephen Yiu",
-    "source": "Blue Whale Capital",
-    "url": "https://bluewhaleoutperformancematters.podbean.com/",
     "classic": true
   }
 ]
