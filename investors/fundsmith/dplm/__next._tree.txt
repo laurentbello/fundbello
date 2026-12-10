@@ -1,8 +1,8 @@
-:HL["/fundbello/_next/static/chunks/2ucgms9qo7ckv.css","style"]
+:HL["/fundbello/_next/static/chunks/2qv-pgo9h580t.css","style"]
 :HL["/fundbello/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/fundbello/_next/static/media/9d036f80216c14ee-s.p.3u4lli0-axodc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":{"n":"ticker","t":"d","k":"dplm","s":[]},"h":96,"c":"$Q4"}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"fundsmith","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"investors","h":64,"c":"$Q2"}]]
-0:{"b":"gjYN4M3Ulb2b0tDvZ5ZBW","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"FePaJXTFhwzAmvJN3Ir-r","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
