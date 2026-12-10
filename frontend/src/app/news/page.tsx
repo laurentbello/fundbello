@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { newsItems } from "@/lib/news";
+import { newsItems, newsUpdated } from "@/lib/news";
 import Reveal from "@/components/Reveal";
 import NewsExplorer from "@/components/NewsExplorer";
 
@@ -21,14 +21,14 @@ export default function NewsPage() {
         </h1>
         <p className="mt-4 leading-relaxed text-fg-soft">
           A filing tells you what a manager bought. Their letters and
-          interviews tell you why. This is a short, hand-picked list from the
-          managers we track and a few other investors worth hearing — no
-          market noise, no price targets. The Library holds the pieces worth
-          rereading in any year.
+          interviews tell you why. Every item here is the original — the
+          letter itself, the full interview, the video — from the managers we
+          track and a few other investors worth hearing. No recaps, no market
+          noise, no price targets.
         </p>
       </Reveal>
       <Reveal delay={100} className="mt-12">
-        <NewsExplorer items={newsItems} />
+        <NewsExplorer items={newsItems} updated={newsUpdated} />
       </Reveal>
     </div>
   );
