@@ -1,15 +1,14 @@
 [
   {
-    "date": "2026-12-02",
+    "date": "2026-12-01",
     "date_precision": "day",
-    "title": "Read Berkshire's Statement and Greg Abel's Tribute to Buffett",
-    "type": "news",
+    "title": "Berkshire Hathaway Announces the Passing of Warren E. Buffett, its Chairman Emeritus",
+    "type": "letter",
     "investor_slug": null,
     "person": "Warren Buffett",
-    "source": "Bloomberg",
-    "url": "https://www.bloomberg.com/news/articles/2026-12-02/read-berkshire-s-statement-and-greg-abel-s-tribute-to-buffett",
-    "paywalled": true,
-    "note": "Berkshire's statement on Warren Buffett's death, with Greg Abel's tribute."
+    "source": "Berkshire Hathaway",
+    "url": "https://berkshirehathaway.com/dec0126.pdf",
+    "note": "Berkshire's own release, with Greg Abel's tribute attached."
   },
   {
     "date": "2026-12-01",
@@ -20,6 +19,17 @@
     "person": "Bill Ackman",
     "source": "Semafor",
     "url": "https://www.semafor.com/article/12/01/2026/bill-ackman-on-posting-jensen-huang-and-his-own-future"
+  },
+  {
+    "date": "2026-11-04",
+    "date_precision": "day",
+    "title": "\"Follow the money\" – How Stephen Yiu is reshaping the Blue Whale Growth Fund for the AI era",
+    "type": "interview",
+    "investor_slug": "blue-whale",
+    "person": "Stephen Yiu",
+    "source": "MoneyWeek Talks",
+    "url": "https://moneyweek.com/investments/stephen-yiu-moneyweek-talks",
+    "note": "MoneyWeek's own interview with Yiu on how the fund is positioned for AI."
   },
   {
     "date": "2026-11-02",
@@ -42,17 +52,6 @@
     "source": "Oaktree Capital (hosted by Brookfield)",
     "url": "https://www.brookfield.com/sites/default/files/documents/A%20Memo%20From%20Howard%20Marks_A%20Layman%20Thinks%20About%20AI.pdf",
     "note": "Marks works through eleven questions on whether and how to invest in AI."
-  },
-  {
-    "date": "2026-10-28",
-    "date_precision": "day",
-    "title": "Gavin Baker on AI economics: compute demand, agents and Atreides' outlook (TBPN)",
-    "type": "interview",
-    "investor_slug": "atreides-management",
-    "person": "Gavin Baker",
-    "source": "Dealroom News",
-    "url": "https://dealroom.co/news/167422-gavin-baker-on-ai-economics-compute-demand-agents-and-atreides-outlook-t/",
-    "note": "Recap of a long interview on AI demand and how Atreides is positioned."
   },
   {
     "date": "2026-10-05",
