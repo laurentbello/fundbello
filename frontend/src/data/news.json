@@ -501,5 +501,119 @@
   "video": "eS7qQ3WJSrw",
   "note": "Gerstner and Clark Tang press Nvidia's Jensen Huang on whether AI revenue can pay for the spending, and where the bottlenecks sit for 2027.",
   "added": "2026-12-10"
+ },
+ {
+  "date": "2026-12-01",
+  "date_precision": "month",
+  "title": "Remembering Warren Buffett",
+  "type": "letter",
+  "investor_slug": "ruane-cunniff",
+  "person": "Ruane Cunniff",
+  "source": "Ruane Cunniff",
+  "url": "https://www.ruanecunniff.com/wp-content/uploads/2026/12/Ruane-Cunniff-Statement-on-the-Passing-of-Warren-Buffett.pdf",
+  "note": "The firm's statement on his passing — Buffett sent his partners to Bill Ruane when he closed his partnership in 1969.",
+  "topic": "buffett",
+  "added": "2026-12-10"
+ },
+ {
+  "date": "2026-12-02",
+  "title": "Li Lu, who introduced Buffett to BYD, recalls his 'cathedral and casino' market strategy",
+  "type": "interview",
+  "investor_slug": "himalaya",
+  "person": "Li Lu",
+  "source": "CNBC",
+  "url": "https://www.cnbc.com/video/2026/12/02/li-lu-who-introduced-buffett-to-byd-recalls-his-market-strategy.html",
+  "note": "Seven-minute CNBC interview on Buffett and Munger's principles and how the BYD investment came about.",
+  "topic": "buffett",
+  "added": "2026-12-10"
+ },
+ {
+  "date": "2026-11-01",
+  "date_precision": "month",
+  "title": "Sequoia Strategy — Q3 2026 investor letter",
+  "type": "letter",
+  "investor_slug": "ruane-cunniff",
+  "person": "Ruane Cunniff",
+  "source": "Ruane Cunniff",
+  "url": "https://www.ruanecunniff.com/wp-content/uploads/2026/11/Sequoia-Strategy-Q3-2026-Investor-Letter-1_STAMPED.pdf",
+  "note": "Quarterly letter from the Sequoia investment committee.",
+  "added": "2026-12-10"
+ },
+ {
+  "date": "2026-12-03",
+  "title": "Anthropic stock hit a new all-time high, but the moat still isn't 'deep enough'",
+  "type": "interview",
+  "investor_slug": "octahedron",
+  "person": "Ram Parameswaran",
+  "source": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/video/anthropic-stock-hit-a-new-all-time-high-but-the-moat-still-isnt-deep-enough-214222008.html",
+  "note": "Video interview with Deirdre Bosa on Anthropic's share price and why margins still worry him.",
+  "added": "2026-12-10"
+ },
+ {
+  "date": "2026-11-25",
+  "title": "There's a lot more uncertainties, overhang over Nvidia stock, says Blue Whale Capital's Stephen Yiu",
+  "type": "interview",
+  "investor_slug": "blue-whale",
+  "person": "Stephen Yiu",
+  "source": "CNBC",
+  "url": "https://www.cnbc.com/video/2026/11/25/palceholder.html",
+  "note": "On 'The Exchange', discussing Nvidia after Jensen Huang's return to the company.",
+  "added": "2026-12-10"
+ },
+ {
+  "date": "2026-11-18",
+  "title": "Nvidia valuation very attractive right now: Blue Whale Capital's Yiu",
+  "type": "interview",
+  "investor_slug": "blue-whale",
+  "person": "Stephen Yiu",
+  "source": "CNBC",
+  "url": "https://www.cnbc.com/video/2026/11/18/nvidia-valuation-attractive-jensen-huang-blue-whale-capital.html",
+  "note": "Five minutes on 'Squawk Box Europe' about Nvidia's results and wider AI investment.",
+  "added": "2026-12-10"
+ },
+ {
+  "date": "2026-11-16",
+  "title": "Watch CNBC's full interview with Altimeter Capital's Brad Gerstner",
+  "type": "interview",
+  "investor_slug": "altimeter-capital",
+  "person": "Brad Gerstner",
+  "source": "CNBC",
+  "url": "https://www.cnbc.com/video/2026/11/16/watch-cnbcs-full-interview-with-altimeter-capitals-brad-gerstner.html",
+  "note": "With Scott Wapner on Jensen Huang's removal as Nvidia chief executive and Anthropic's coming listing.",
+  "added": "2026-12-10"
+ },
+ {
+  "date": "2026-11-06",
+  "title": "Software stocks are a great place to hide, says portfolio manager",
+  "type": "interview",
+  "investor_slug": "blue-box",
+  "person": "William de Gale",
+  "source": "CNBC",
+  "url": "https://www.cnbc.com/video/2026/11/06/software-stocks-are-a-great-place-to-hide-says-portfolio-manager.html",
+  "note": "Six minutes on the US chip-stock sell-off and what is holding back growth in AI.",
+  "added": "2026-12-10"
+ },
+ {
+  "date": "2026-01-21",
+  "title": "HIGHLIGHTS: Mala Gaonkar - Founder of SurgoCap Partners",
+  "type": "interview",
+  "investor_slug": "surgocap",
+  "person": "Mala Gaonkar",
+  "source": "In Good Company — Norges Bank Investment Management",
+  "url": "https://www.nbim.no/en/news-and-insights/podcast/2026/highlights-mala-gaonkar---founder-of-surgocap-partners/",
+  "note": "With Nicolai Tangen on durable competitive advantages, keeping the team small, and lessons from Nokia and Nvidia.",
+  "added": "2026-01-21"
+ },
+ {
+  "date": "2025-12-15",
+  "title": "Talk Your Book: The Anti-AI Portfolio — John Neff on Animal Spirits",
+  "type": "interview",
+  "investor_slug": "akre-capital",
+  "person": "John Neff",
+  "source": "Akre Focus ETF / Animal Spirits",
+  "url": "https://www.akrefund.com/john-neff-interview-on-animal-spirits-podcast-2/",
+  "note": "Akre's own page for John Neff's Animal Spirits podcast interview.",
+  "added": "2025-12-15"
  }
 ]
