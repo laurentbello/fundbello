@@ -1,9 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
+  Bookmark,
+  BookmarkCheck,
   BookOpen,
   FileText,
   Lock,
@@ -15,7 +17,84 @@ import {
 import type { NewsItem, NewsType } from "@/lib/news";
 import { formatNewsDate, NEWS_TOPICS, NEWS_TYPE_LABEL } from "@/lib/news";
 
-type Shelf = "latest" | "library";
+type Shelf = "latest" | "saved" | "library";
+
+interface Chip {
+  ticker: string;
+  slug: string;
+  weight: number;
+}
+
+export interface ManagerBook {
+  slug: string;
+  name: string;
+  manager: string | null;
+  quarter: string;
+  top: Chip[];
+  fresh: Chip[];
+  added: Chip[];
+  items: number;
+  latest: string | null;
+}
+
+const STORE = "beyond13f-news";
+
+/** Saved and read marks live in this browser only; storage can be unavailable. */
+function loadMarks(): { saved: string[]; read: string[] } {
+  try {
+    const raw = JSON.parse(window.localStorage.getItem(STORE) ?? "{}");
+    return {
+      saved: Array.isArray(raw.saved) ? raw.saved : [],
+      read: Array.isArray(raw.read) ? raw.read : [],
+    };
+  } catch {
+    return { saved: [], read: [] };
+  }
+}
+
+function storeMarks(saved: Set<string>, read: Set<string>) {
+  try {
+    window.localStorage.setItem(
+      STORE,
+      JSON.stringify({ saved: [...saved], read: [...read] }),
+    );
+  } catch {
+    /* private mode or full storage: marks last for this visit only */
+  }
+}
+
+function Tickers({ label, chips, tone }: { label: string; chips: Chip[]; tone: string }) {
+  if (chips.length === 0) return null;
+  return (
+    <span className="inline-flex flex-wrap items-center gap-1.5">
+      <span className="text-fg-faint">{label}</span>
+      {chips.map((c) => (
+        <Link
+          key={c.slug}
+          href={`/stocks/${c.slug}`}
+          className={`rounded border px-1.5 py-px font-medium transition-colors hover:border-gold/60 hover:text-gold-soft ${tone}`}
+        >
+          {c.ticker}
+          <span className="ml-1 font-normal text-fg-faint">{c.weight.toFixed(1)}%</span>
+        </Link>
+      ))}
+    </span>
+  );
+}
+
+/** Words next to actions: what this manager owns and did in the last filing. */
+function Book({ book }: { book: ManagerBook }) {
+  return (
+    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 rounded-lg border border-line/70 bg-ink/40 px-3 py-2 text-[11px]">
+      <span className="font-medium tracking-wide text-fg-soft uppercase">
+        Their book · {book.quarter}
+      </span>
+      <Tickers label="Largest" chips={book.top} tone="border-line text-fg" />
+      <Tickers label="New" chips={book.fresh} tone="border-gain/40 text-gain" />
+      <Tickers label="Added" chips={book.added} tone="border-sky-400/30 text-sky-300" />
+    </div>
+  );
+}
 type TypeFilter = NewsType | "video" | "all";
 
 const TYPES: { key: TypeFilter; label: string }[] = [
@@ -135,7 +214,10 @@ function Meta({ n }: { n: NewsItem }) {
       ) : (
         <span className="text-fg-soft">{n.person}</span>
       )}
-      <span>{n.source}</span>
+      <span>
+        {n.source}
+        {host(n.url) && <span className="text-fg-faint/70"> · {host(n.url)}</span>}
+      </span>
       {isPdf(n.url) && (
         <span className="rounded border border-line px-1.5 py-px text-[10px] tracking-wide">
           PDF
@@ -153,10 +235,41 @@ function Meta({ n }: { n: NewsItem }) {
 export default function NewsExplorer({
   items,
   updated,
+  books,
 }: {
   items: NewsItem[];
   updated: string;
+  books: ManagerBook[];
 }) {
+  const [saved, setSaved] = useState<Set<string>>(new Set());
+  const [read, setRead] = useState<Set<string>>(new Set());
+  const [unreadOnly, setUnreadOnly] = useState(false);
+
+  useEffect(() => {
+    const m = loadMarks();
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSaved(new Set(m.saved));
+    setRead(new Set(m.read));
+  }, []);
+
+  const toggleSaved = (url: string) =>
+    setSaved((prev) => {
+      const next = new Set(prev);
+      if (next.has(url)) next.delete(url);
+      else next.add(url);
+      storeMarks(next, read);
+      return next;
+    });
+
+  const markRead = (url: string) =>
+    setRead((prev) => {
+      if (prev.has(url)) return prev;
+      const next = new Set(prev).add(url);
+      storeMarks(saved, next);
+      return next;
+    });
+
+  const bookOf = useMemo(() => new Map(books.map((b) => [b.slug, b])), [books]);
   const [shelf, setShelf] = useState<Shelf>("latest");
   const [type, setType] = useState<TypeFilter>("all");
   const [who, setWho] = useState("all");
@@ -171,13 +284,15 @@ export default function NewsExplorer({
     [items],
   );
 
-  const filtering = type !== "all" || who !== "all" || query.trim() !== "";
+  const filtering =
+    type !== "all" || who !== "all" || query.trim() !== "" || unreadOnly || shelf === "saved";
 
   const rows = useMemo(() => {
     const q = query.trim().toLowerCase();
     return items.filter(
       (n) =>
-        n.classic === (shelf === "library") &&
+        (shelf === "saved" ? saved.has(n.url) : n.classic === (shelf === "library")) &&
+        (!unreadOnly || !read.has(n.url)) &&
         (type === "all" ||
           (type === "video" ? !!n.video : n.type === type) ||
           // archive pages are collections of letters
@@ -190,7 +305,7 @@ export default function NewsExplorer({
           n.source.toLowerCase().includes(q) ||
           (n.note ?? "").toLowerCase().includes(q)),
     );
-  }, [items, shelf, type, who, query]);
+  }, [items, shelf, type, who, query, saved, read, unreadOnly]);
 
   // The story at the top: the most recent topic with at least three pieces.
   const story = useMemo(() => {
@@ -220,6 +335,14 @@ export default function NewsExplorer({
     return out;
   }, [visible, shelf]);
 
+  // The portfolio strip appears once per manager, on their newest visible piece.
+  const firstOf = useMemo(() => {
+    const m = new Map<string, string>();
+    for (const n of visible)
+      if (n.investorSlug && !m.has(n.investorSlug)) m.set(n.investorSlug, n.url);
+    return m;
+  }, [visible]);
+
   const newCount = items.filter(isNew).length;
 
   const pill = (active: boolean) =>
@@ -231,6 +354,25 @@ export default function NewsExplorer({
 
   const reset = () => setShown(PAGE);
 
+  const rail = (active: boolean) =>
+    `flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left transition-colors disabled:cursor-default disabled:opacity-40 ${
+      active ? "bg-gold/10 text-gold-soft" : "text-fg-soft enabled:hover:bg-raised enabled:hover:text-fg"
+    }`;
+
+  // Show the person; fall back to the fund where a name is missing or shared.
+  const railName = (b: ManagerBook) =>
+    b.manager && books.filter((x) => x.manager === b.manager).length === 1
+      ? b.manager
+      : b.name;
+
+  // People on the page who are not one of the tracked managers.
+  const others = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const n of items)
+      if (!n.investorSlug) m.set(n.person, (m.get(n.person) ?? 0) + 1);
+    return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  }, [items]);
+
   return (
     <div>
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-line text-sm">
@@ -238,6 +380,7 @@ export default function NewsExplorer({
           {(
             [
               { key: "latest", label: "Latest" },
+              { key: "saved", label: `Saved${saved.size ? ` · ${saved.size}` : ""}` },
               { key: "library", label: "Library — the classics" },
             ] as { key: Shelf; label: string }[]
           ).map((s) => (
@@ -266,14 +409,14 @@ export default function NewsExplorer({
         </p>
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center gap-3">
+      <div className="top-16 z-10 -mx-4 mt-4 lg:sticky flex flex-wrap items-center gap-3 bg-ink/90 px-4 py-3 backdrop-blur">
         <select
           value={who}
           onChange={(e) => {
             setWho(e.target.value);
             reset();
           }}
-          className="rounded-lg border border-line bg-surface px-3 py-1.5 text-sm text-fg"
+          className="rounded-lg border border-line bg-surface px-3 py-1.5 text-sm text-fg lg:hidden"
           aria-label="Investor"
         >
           <option value="all">All investors</option>
@@ -297,6 +440,17 @@ export default function NewsExplorer({
               {t.label}
             </button>
           ))}
+          <button
+            type="button"
+            onClick={() => {
+              setUnreadOnly((u) => !u);
+              reset();
+            }}
+            aria-pressed={unreadOnly}
+            className={pill(unreadOnly)}
+          >
+            Unread only
+          </button>
         </div>
         <input
           type="search"
@@ -310,8 +464,80 @@ export default function NewsExplorer({
         />
       </div>
 
+      <div className="mt-4 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10">
+        <aside className="hidden lg:block">
+          <div className="sticky top-36 max-h-[calc(100vh-10rem)] overflow-y-auto pr-1 pb-4">
+            <p className="px-2 text-[11px] font-medium tracking-widest text-fg-faint uppercase">
+              Managers we track
+            </p>
+            <ul className="mt-2 text-sm">
+              <li>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setWho("all");
+                    reset();
+                  }}
+                  className={rail(who === "all")}
+                >
+                  Everyone
+                </button>
+              </li>
+              {books.map((b) => (
+                <li key={b.slug}>
+                  <button
+                    type="button"
+                    disabled={b.items === 0}
+                    onClick={() => {
+                      setWho(who === b.name ? "all" : b.name);
+                      reset();
+                    }}
+                    title={
+                      b.items === 0
+                        ? "Nothing published that we could link to at the source"
+                        : `Latest: ${monthLabel(b.latest ?? updated)}`
+                    }
+                    className={rail(who === b.name)}
+                  >
+                    <span className="truncate">{railName(b)}</span>
+                    <span className="ml-auto shrink-0 text-xs text-fg-faint tabular-nums">
+                      {b.items || "–"}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            {others.length > 0 && (
+              <>
+                <p className="mt-5 px-2 text-[11px] font-medium tracking-widest text-fg-faint uppercase">
+                  Also worth hearing
+                </p>
+                <ul className="mt-2 text-sm">
+                  {others.map(([name, count]) => (
+                    <li key={name}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setWho(who === name ? "all" : name);
+                          reset();
+                        }}
+                        className={rail(who === name)}
+                      >
+                        <span className="truncate">{name}</span>
+                        <span className="ml-auto shrink-0 text-xs text-fg-faint tabular-nums">
+                          {count}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+        </aside>
+        <div className="min-w-0">
       {story && (
-        <section className="mt-8 overflow-hidden rounded-2xl border border-gold/30 bg-gradient-to-br from-gold/10 via-surface to-surface">
+        <section className="mt-4 overflow-hidden rounded-2xl border border-gold/30 bg-gradient-to-br from-gold/10 via-surface to-surface">
           <div className="px-6 pt-7 pb-5 sm:px-8">
             <p className="text-xs font-medium tracking-widest text-gold uppercase">
               {story.kicker}
@@ -330,6 +556,7 @@ export default function NewsExplorer({
                   href={n.url}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => markRead(n.url)}
                   className="group flex h-full flex-col px-6 py-5 transition-colors hover:bg-raised sm:px-8"
                 >
                   <span className="text-xs text-fg-faint">
@@ -358,7 +585,9 @@ export default function NewsExplorer({
 
       {feed.length === 0 ? (
         <p className="mt-8 rounded-2xl border border-line bg-surface/60 px-6 py-8 text-sm text-fg-soft">
-          Nothing matches those filters.
+          {shelf === "saved" && saved.size === 0
+            ? "Nothing saved yet. Press the bookmark on any piece to keep it here."
+            : "Nothing matches those filters."}
         </p>
       ) : (
         groups.map((g, gi) => (
@@ -395,7 +624,10 @@ export default function NewsExplorer({
                       href={n.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group inline-flex items-start gap-1.5 text-base font-medium text-fg hover:text-gold-soft"
+                      onClick={() => markRead(n.url)}
+                      className={`group inline-flex items-start gap-1.5 text-base font-medium hover:text-gold-soft ${
+                        read.has(n.url) ? "text-fg-soft" : "text-fg"
+                      }`}
                     >
                       <span>{n.title}</span>
                       <ArrowUpRight
@@ -411,7 +643,32 @@ export default function NewsExplorer({
                     )}
                     {n.video && <Video id={n.video} title={n.title} />}
                     <Meta n={n} />
-                    <p className="mt-1 text-[11px] text-fg-faint">{host(n.url)}</p>
+                    {n.investorSlug && firstOf.get(n.investorSlug) === n.url && bookOf.get(n.investorSlug) && (
+                      <Book book={bookOf.get(n.investorSlug)!} />
+                    )}
+                  </div>
+                  <div className="flex shrink-0 items-start gap-3 sm:flex-col sm:items-end">
+                    <button
+                      type="button"
+                      onClick={() => toggleSaved(n.url)}
+                      aria-pressed={saved.has(n.url)}
+                      aria-label={saved.has(n.url) ? "Remove from saved" : "Save for later"}
+                      title={saved.has(n.url) ? "Saved" : "Save for later"}
+                      className={`rounded-lg border p-2 transition-colors ${
+                        saved.has(n.url)
+                          ? "border-gold/50 bg-gold/10 text-gold-soft"
+                          : "border-line text-fg-faint hover:text-fg"
+                      }`}
+                    >
+                      {saved.has(n.url) ? (
+                        <BookmarkCheck size={15} aria-hidden="true" />
+                      ) : (
+                        <Bookmark size={15} aria-hidden="true" />
+                      )}
+                    </button>
+                    {read.has(n.url) && (
+                      <span className="pt-2 text-[11px] text-fg-faint sm:pt-0">Read</span>
+                    )}
                   </div>
                 </li>
               ))}
@@ -431,6 +688,8 @@ export default function NewsExplorer({
           </button>
         </div>
       )}
+        </div>
+      </div>
     </div>
   );
 }
