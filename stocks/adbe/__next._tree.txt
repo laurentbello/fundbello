@@ -4,4 +4,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"ticker","t":"d","k":"adbe","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"stocks","h":64,"c":"$Q2"}]]
-0:{"b":"RcHOp9opTvH2RiXyK2LpQ","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"vYo0N2BsYEOqozbHWmUYe","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
