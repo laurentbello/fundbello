@@ -22,7 +22,23 @@ export interface NewsItem {
   classic: boolean; // timeless material, shown in the Library
   paywalled: boolean;
   note: string | null;
+  video: string | null; // YouTube id, played in place when pressed
+  topic: string | null; // groups items into one story, see NEWS_TOPICS
+  added: string; // day the item went on the page
 }
+
+/** Stories that gather several items under one heading at the top of the page. */
+export const NEWS_TOPICS: Record<
+  string,
+  { kicker: string; title: string; blurb: string }
+> = {
+  buffett: {
+    kicker: "1930 – 2026",
+    title: "Remembering Warren Buffett",
+    blurb:
+      "Warren Buffett died on 1 December 2026, aged 96. These are the tributes written by the investors he taught, each in their own words.",
+  },
+};
 
 interface RawItem {
   date: string;
@@ -36,6 +52,9 @@ interface RawItem {
   classic?: boolean;
   paywalled?: boolean;
   note?: string | null;
+  video?: string | null;
+  topic?: string | null;
+  added?: string;
 }
 
 const bySlug = new Map(investors.map((i) => [i.slug, i.name]));
@@ -57,9 +76,17 @@ export const newsItems: NewsItem[] = (raw as RawItem[])
       classic: r.classic ?? false,
       paywalled: r.paywalled ?? false,
       note: r.note ?? null,
+      video: r.video ?? null,
+      topic: r.topic ?? null,
+      added: r.added ?? r.date,
     };
   })
   .sort((a, b) => b.date.localeCompare(a.date));
+
+/** The day the page last gained an item — shown so readers can see it is kept current. */
+export const newsUpdated: string = newsItems
+  .filter((n) => !n.classic && n.type !== "library")
+  .reduce((max, n) => (n.added > max ? n.added : max), "");
 
 export function investorNews(slug: string): NewsItem[] {
   return newsItems.filter((n) => n.investorSlug === slug);
