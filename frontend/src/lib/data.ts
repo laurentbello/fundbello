@@ -1,6 +1,22 @@
 import rawHoldings from "@/data/holdings.json";
 import rawSectors from "@/data/sectors.json";
 import rawModels from "@/data/models.json";
+import rawHistory from "@/data/history.json";
+
+/**
+ * One line of one 13F, compared with the filing before it — written by the
+ * holdings collector straight from the filings (see scripts/sync-data.mjs).
+ * [fund, period, ticker, company, valueMM, weight %, shares, share change,
+ *  change %, action, note]
+ */
+type FilingRow = [
+  string, string, string, string,
+  number | null, number | null, number | null, number | null, number | null,
+  "baseline" | "first filing" | "new" | "add" | "trim" | "exit" | "unchanged",
+  string,
+];
+/** Positions that never reached this share of a book are left off the history. */
+const DUST_WEIGHT = 0.1;
 
 /** Custom sector map (not GICS) — see src/data/sectors.json. */
 const SECTORS: Record<string, string> = rawSectors as Record<string, string>;
@@ -594,6 +610,8 @@ export interface PositionQuarter {
   action: HoldingAction;
   /** True on the earliest snapshot we have for this manager. */
   firstFiling: boolean;
+  /** Collector remark on this line, e.g. a share split that was adjusted for. */
+  note?: string;
 }
 
 export interface PositionHistory {
@@ -603,6 +621,8 @@ export interface PositionHistory {
   company: string;
   /** Newest quarter first. */
   quarters: PositionQuarter[];
+  /** Kept off the activity log (see buildHistories). */
+  silent?: boolean;
   /** The position as of the manager's most recent filing, if still held. */
   current: PositionQuarter | null;
 }
@@ -618,7 +638,47 @@ function mergeRows(rows: SheetRow[]): SheetRow {
   return merged;
 }
 
+/** Filing rows per manager slug and ticker slug, oldest quarter first. */
+function groupFilings(): Map<string, Map<string, FilingRow[]>> {
+  const bySlug = new Map<string, Map<string, FilingRow[]>>();
+  for (const r of rawHistory as unknown as FilingRow[]) {
+    const fund = canonicalFund(r[0]);
+    const slug = FUND_META[fund]?.slug ?? slugify(fund);
+    const perTicker = bySlug.get(slug) ?? new Map<string, FilingRow[]>();
+    const key = tickerSlug(r[2]);
+    if (!key) continue;
+    const list = perTicker.get(key) ?? [];
+    // one line per quarter: a second line for the same ticker slug is ignored
+    if (!list.some((x) => x[1] === r[1])) list.push(r);
+    perTicker.set(key, list);
+    bySlug.set(slug, perTicker);
+  }
+  for (const perTicker of bySlug.values())
+    for (const list of perTicker.values()) list.sort((a, b) => a[1].localeCompare(b[1]));
+  return bySlug;
+}
+
+const FILING_ACTION: Record<FilingRow[9], HoldingAction> = {
+  baseline: "hold",
+  "first filing": "hold",
+  unchanged: "hold",
+  new: "new",
+  add: "add",
+  trim: "trim",
+  exit: "exit",
+};
+
+/**
+ * Position histories come from two places. Where the collector has a
+ * manager's 13Fs, each security's history is the filings themselves, compared
+ * filing to filing — exact, and complete back to the first quarter collected.
+ * Everything else (managers who file no 13F, and holdings the sheet takes
+ * from other sources such as fund reports or stake registers) falls back to
+ * the sheet's own quarterly snapshots.
+ */
 function buildHistories(rows: SheetRow[]): Map<string, PositionHistory> {
+  const filings = groupFilings();
+
   const byFund = new Map<string, SheetRow[]>();
   for (const r of rows) {
     const fund = canonicalFund(r.fund);
@@ -633,6 +693,7 @@ function buildHistories(rows: SheetRow[]): Map<string, PositionHistory> {
     const slug = meta ? meta.slug : slugify(fund);
     const investor = investors.find((i) => i.slug === slug);
     if (!investor) continue;
+    const filed = filings.get(slug);
 
     const snapshots = [...new Set(fundRows.map((r) => r.snapshot))].sort();
 
@@ -649,6 +710,7 @@ function buildHistories(rows: SheetRow[]): Map<string, PositionHistory> {
     }
 
     for (const [ticker, perSnapshot] of byTicker) {
+      if (filed?.has(tickerSlug(ticker))) continue; // taken from the filings below
       const quarters: PositionQuarter[] = [];
       let heldLast = false;
       let company = "";
@@ -660,22 +722,37 @@ function buildHistories(rows: SheetRow[]): Map<string, PositionHistory> {
           // A position is "new" only when the manager reported an earlier
           // quarter without it. At the very first quarter we have for a
           // manager the sheet's own change column is the only evidence.
+          // The same holds for a non-13F line of a 13F filer: those sources
+          // are not disclosed every quarter, so a line appearing in the
+          // sheet is not proof of a purchase.
+          // Such lines are also carried forward unchanged between
+          // disclosures, change column included; a repeat is not a new trade.
+          const before = i > 0 ? perSnapshot.get(snapshots[i - 1]) : undefined;
+          const carried =
+            !!filed &&
+            !!before &&
+            before.shares === row.shares &&
+            before.sharesChange === row.sharesChange;
           const isNew =
-            i > 0 ? !heldLast : changePct === 100 || row.sharesChange == null;
-          const action: HoldingAction = isNew
-            ? "new"
-            : changePct != null && changePct > 0
-              ? "add"
-              : changePct != null && changePct < 0
-                ? "trim"
-                : "hold";
+            i > 0 && !filed
+              ? !heldLast
+              : changePct === 100 || (!filed && row.sharesChange == null);
+          const action: HoldingAction = carried
+            ? "hold"
+            : isNew
+              ? "new"
+              : changePct != null && changePct > 0
+                ? "add"
+                : changePct != null && changePct < 0
+                  ? "trim"
+                  : "hold";
           quarters.push({
             snapshot: snap,
             quarterLabel: quarterLabel(snap),
             held: true,
             shares: row.shares,
-            sharesChange: row.sharesChange,
-            changePct,
+            sharesChange: carried ? null : row.sharesChange,
+            changePct: carried ? null : changePct,
             value: row.valueMM == null ? null : row.valueMM * 1e6,
             weight: row.weightPct,
             filingType: row.filingType,
@@ -684,19 +761,22 @@ function buildHistories(rows: SheetRow[]): Map<string, PositionHistory> {
           });
           heldLast = true;
         } else if (heldLast) {
-          quarters.push({
-            snapshot: snap,
-            quarterLabel: quarterLabel(snap),
-            held: false,
-            shares: 0,
-            sharesChange: null,
-            changePct: null,
-            value: null,
-            weight: null,
-            filingType: "",
-            action: "exit",
-            firstFiling: false,
-          });
+          // For a 13F filer's non-13F line, dropping out of the sheet is
+          // not proof of a sale either, so no exit is recorded.
+          if (!filed)
+            quarters.push({
+              snapshot: snap,
+              quarterLabel: quarterLabel(snap),
+              held: false,
+              shares: 0,
+              sharesChange: null,
+              changePct: null,
+              value: null,
+              weight: null,
+              filingType: "",
+              action: "exit",
+              firstFiling: false,
+            });
           heldLast = false;
         }
       }
@@ -711,6 +791,49 @@ function buildHistories(rows: SheetRow[]): Map<string, PositionHistory> {
         quarters,
         current:
           newest.held && newest.snapshot === investor.asOf ? newest : null,
+        // A 13F line of a manager whose filings we hold, yet absent from
+        // them under this symbol: the filings already carry its moves under
+        // another symbol, so it must not be counted a second time.
+        silent:
+          !!filed && [...perSnapshot.values()].every((r) => r.filingType === "13F"),
+      });
+    }
+
+    if (!filed) continue;
+    const inSheet = new Set([...byTicker.keys()].map(tickerSlug));
+    for (const [key, list] of filed) {
+      const peak = Math.max(...list.map((r) => r[5] ?? 0));
+      if (peak < DUST_WEIGHT && !inSheet.has(key)) continue;
+      const quarters: PositionQuarter[] = list.map((r) => {
+        const start = r[9] === "baseline" || r[9] === "first filing";
+        return {
+          snapshot: r[1],
+          quarterLabel: quarterLabel(r[1]),
+          held: r[9] !== "exit",
+          shares: r[6],
+          sharesChange: start || r[9] === "exit" ? null : r[7],
+          changePct: start || r[9] === "new" || r[9] === "exit" ? null : r[8],
+          value: r[4] == null ? null : r[4] * 1e6,
+          weight: r[9] === "exit" ? null : r[5],
+          filingType: r[9] === "exit" ? "" : "13F",
+          action: FILING_ACTION[r[9]],
+          firstFiling: start,
+          note: r[10] || undefined,
+        };
+      });
+      quarters.reverse();
+      const newest = quarters[0];
+      const last = list[list.length - 1];
+      out.set(`${slug}/${key}`, {
+        investor,
+        ticker: last[2],
+        tickerSlug: key,
+        company: [...list].reverse().find((r) => r[3])?.[3] ?? "",
+        quarters,
+        current:
+          newest.held && quarterKey(newest.snapshot) >= quarterKey(investor.asOf)
+            ? newest
+            : null,
       });
     }
   }
@@ -769,6 +892,7 @@ export interface ActivityEvent {
 function buildActivityLog(): ActivityEvent[] {
   const out: ActivityEvent[] = [];
   for (const h of histories.values()) {
+    if (h.silent) continue;
     const qs = h.quarters; // newest first
     for (const [i, q] of qs.entries()) {
       // At a manager's first filing we cannot see the prior book, so only

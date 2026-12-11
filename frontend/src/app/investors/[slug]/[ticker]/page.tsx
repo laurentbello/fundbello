@@ -174,6 +174,11 @@ export default async function PositionHistoryPage({
                         {formatDate(q.snapshot)}
                         {q.filingType ? ` · ${q.filingType}` : ""}
                       </span>
+                      {q.note && (
+                        <span className="mt-0.5 block text-[11px] text-fg-faint">
+                          {q.note}
+                        </span>
+                      )}
                     </td>
                     <td className="px-4 py-3.5 text-right text-fg">
                       {q.held ? formatShares(q.shares ?? 0) : "—"}

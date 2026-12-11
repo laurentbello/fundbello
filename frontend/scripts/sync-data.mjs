@@ -6,6 +6,7 @@
  *
  * Usage:  npm run sync-data
  *         npm run sync-data -- path/to/export.csv   (parse a local CSV instead)
+ *         npm run sync-data -- - path/to/history.csv   (holdings untouched; local 13F history)
  *
  * The sheet must be shared as "Anyone with the link can view" for the
  * CSV export endpoint to work without credentials.
@@ -17,6 +18,18 @@ import { fileURLToPath } from "node:url";
 const SHEET_ID = "1cMno13PITLQpnIyl7fCKT436nDSC26X51fGdMur9eGI";
 const GID = "0";
 const URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${GID}`;
+
+// Tab "History (13F filings)": every manager's 13F, quarter by quarter, written
+// by the holdings collector straight from the filings. Feeds the Activity pages.
+const HISTORY_GID = "133867380";
+const HISTORY_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${HISTORY_GID}`;
+const HISTORY_OUT = join(
+  dirname(fileURLToPath(import.meta.url)),
+  "..",
+  "src",
+  "data",
+  "history.json",
+);
 
 const OUT = join(
   dirname(fileURLToPath(import.meta.url)),
@@ -86,8 +99,9 @@ function toIsoDate(s) {
   return `20${m[3]}-${String(MONTHS[m[2]]).padStart(2, "0")}-${m[1].padStart(2, "0")}`;
 }
 
-let csv;
 const localPath = process.argv[2];
+if (localPath !== "-") {
+let csv;
 if (localPath) {
   csv = readFileSync(localPath, "utf8");
 } else {
@@ -170,4 +184,75 @@ for (const r of records) {
 console.log(`Wrote ${records.length} rows to src/data/holdings.json`);
 for (const [fund, snaps] of funds) {
   console.log(`  ${fund}: ${[...snaps].sort().join(", ")}`);
+}
+}
+
+/* ------------------------------------------------------------------ */
+/* 13F history (Activity pages)                                        */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Usage: a second argument parses a local history CSV instead of the sheet
+ * tab. Any failure here keeps the history.json already in the repo — the
+ * holdings above are never blocked by it.
+ */
+try {
+  let hcsv;
+  if (process.argv[3]) {
+    hcsv = readFileSync(process.argv[3], "utf8");
+  } else if (localPath) {
+    hcsv = null; // local holdings run: leave history alone
+  } else {
+    const res = await fetch(HISTORY_URL, { redirect: "follow" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    hcsv = await res.text();
+  }
+  if (hcsv != null) {
+    const hrows = parseCsv(hcsv);
+    const hh = hrows[0].map((h) => h.trim().toLowerCase());
+    const hc = (name) => {
+      const i = hh.indexOf(name);
+      if (i === -1) throw new Error(`history tab: no "${name}" column`);
+      return i;
+    };
+    const c = {
+      fund: hc("fund name"), period: hc("period"), ticker: hc("ticker"),
+      company: hc("company"), value: hc("value (mm)"), weight: hc("weight %"),
+      shares: hc("shares"), change: hc("change in shares"), pct: hc("change %"),
+      action: hc("action"), note: hc("note"),
+    };
+    const ACTIONS = new Set(["baseline", "first filing", "new", "add", "trim", "exit", "unchanged"]);
+    const out = [];
+    let noTicker = 0;
+    for (const r of hrows.slice(1)) {
+      const period = (r[c.period] ?? "").trim();
+      const action = (r[c.action] ?? "").trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(period) || !ACTIONS.has(action)) continue;
+      const ticker = (r[c.ticker] ?? "").trim();
+      if (!ticker) {
+        noTicker++;
+        continue;
+      }
+      out.push([
+        (r[c.fund] ?? "").trim().replace(/\s+Investments$/, ""),
+        period,
+        ticker,
+        (r[c.company] ?? "").trim(),
+        toNumber(r[c.value]),
+        toNumber(r[c.weight]),
+        toNumber(r[c.shares]),
+        toNumber(r[c.change]),
+        toNumber(r[c.pct]),
+        action,
+        (r[c.note] ?? "").trim(),
+      ]);
+    }
+    if (out.length < 1000) throw new Error(`only ${out.length} usable rows`);
+    writeFileSync(HISTORY_OUT, JSON.stringify(out) + "\n");
+    console.log(
+      `Wrote ${out.length} rows to src/data/history.json (${noTicker} lines without a ticker left out)`,
+    );
+  }
+} catch (e) {
+  console.error(`::warning::13F history not refreshed (${e.message}) — keeping the committed history.json`);
 }
