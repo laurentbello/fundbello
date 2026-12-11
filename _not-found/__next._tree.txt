@@ -1,4 +1,4 @@
 :HL["/fundbello/_next/static/chunks/1tes-mr07ew8r.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
-0:{"b":"0XP3B03a0e0ne15s-RF2d","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"oILwwic2tCdGgSYbiI9S_","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

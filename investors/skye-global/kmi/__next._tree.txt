@@ -5,4 +5,4 @@
 3:[["children",{"s":{"n":"ticker","t":"d","k":"kmi","s":[]},"h":96,"c":"$Q4"}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"skye-global","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"investors","h":64,"c":"$Q2"}]]
-0:{"b":"0XP3B03a0e0ne15s-RF2d","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"oILwwic2tCdGgSYbiI9S_","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
