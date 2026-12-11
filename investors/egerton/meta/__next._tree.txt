@@ -1,8 +1,8 @@
-:HL["/fundbello/_next/static/chunks/0mj0jl1jfge8e.css","style"]
+:HL["/fundbello/_next/static/chunks/1tes-mr07ew8r.css","style"]
 :HL["/fundbello/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/fundbello/_next/static/media/9d036f80216c14ee-s.p.3u4lli0-axodc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":{"n":"ticker","t":"d","k":"meta","s":[]},"h":96,"c":"$Q4"}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"egerton","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"investors","h":64,"c":"$Q2"}]]
-0:{"b":"T-ZA6wwT7M1PgOiLQ4SSQ","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"0XP3B03a0e0ne15s-RF2d","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
