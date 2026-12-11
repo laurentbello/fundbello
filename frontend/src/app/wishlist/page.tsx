@@ -133,7 +133,7 @@ export default function WishlistPage() {
           I have tried to be good. Before selling anything I asked what had
           changed in the business, other than the price. Most of the time.
         </p>
-        <p className="font-display text-lg text-fg">Laurent</p>
+        <p className="font-display text-lg text-fg">LB</p>
       </div>
 
       <h2 className="mt-14 font-display text-2xl font-semibold text-fg">
