@@ -26,6 +26,12 @@ export default function ActivityPage() {
           manager&apos;s portfolio the move represented, so a 5% new position
           ranks above a token starter.
         </p>
+        <p className="mt-3 text-sm leading-relaxed text-fg-faint">
+          13F moves are read straight from each SEC filing and compared with
+          the filing before it, back to the start of 2022, with share splits
+          adjusted for. Holdings a manager discloses elsewhere are shown only
+          where the source states the change.
+        </p>
       </Reveal>
       <Reveal delay={100} className="mt-12">
         <ActivityExplorer events={activityLog} quarters={ACTIVITY_QUARTERS} />

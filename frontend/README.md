@@ -16,13 +16,23 @@ quarter-over-quarter change and the portfolio trend sparkline. New funds added
 to the sheet appear automatically; to show a manager name for them, add an
 entry to `FUND_META` in `src/lib/data.ts`.
 
+### Activity history
+
+The same sync also reads the sheet tab **History (13F filings)** into
+`src/data/history.json`. That tab is written by the holdings collector
+(private repo) straight from the SEC filings: every manager's 13F, every
+quarter since the end of 2021, each line compared with the filing before.
+The Activity pages and each position's quarter-by-quarter table use it; the
+Main tab still decides the current holdings. If the tab cannot be read the
+committed `history.json` is used. Managers who file no 13F, and holdings taken
+from other sources, fall back to the Main tab's own snapshots.
+
 ## Deployment
 
 The site deploys to GitHub Pages via `.github/workflows/deploy.yml`. Every
 deploy re-runs `sync-data` against the sheet, so to update the live site:
 edit the sheet, then either trigger the **Deploy site** workflow from the
-GitHub Actions tab (Run workflow), push any commit, or wait for the weekly
-scheduled run (Mondays 06:00 UTC).
+GitHub Actions tab (Run workflow) or push any commit.
 
 ## Getting Started
 
