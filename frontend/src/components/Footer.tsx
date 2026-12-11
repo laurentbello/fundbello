@@ -8,6 +8,9 @@ export default function Footer() {
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
           <p className="font-display font-semibold text-fg">{SITE_NAME}</p>
           <nav aria-label="Footer" className="flex gap-5 text-sm text-fg-soft">
+            <Link href="/wishlist" className="transition-colors hover:text-fg">
+              Wish list
+            </Link>
             <Link href="/about" className="transition-colors hover:text-fg">
               About
             </Link>

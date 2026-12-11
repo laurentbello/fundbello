@@ -36,6 +36,12 @@ export default function Navbar() {
           <Link href="/classification" className="transition-colors hover:text-fg">
             Method
           </Link>
+          <Link
+            href="/wishlist"
+            className="hidden text-gold transition-colors hover:text-gold-soft sm:inline"
+          >
+            Wish list
+          </Link>
         </div>
       </nav>
     </header>
