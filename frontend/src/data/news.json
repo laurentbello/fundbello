@@ -1,4 +1,17 @@
 [
+  {
+    "date": "2026-12-11",
+    "date_precision": "day",
+    "title": "Watch CNBC's full interview with Altimeter Capital founder and CEO Brad Gerstner",
+    "type": "interview",
+    "investor_slug": "altimeter-capital",
+    "person": "Brad Gerstner",
+    "source": "CNBC",
+    "url": "https://www.cnbc.com/video/2026/12/11/watch-cnbcs-full-interview-with-altimeter-capital-founder-and-ceo-brad-gerstner.html",
+    "note": "Full CNBC interview with the Altimeter founder on markets and his positioning in AI.",
+    "paywalled": false,
+    "added": "2026-12-15"
+  },
  {
   "date": "2026-12-01",
   "date_precision": "day",
