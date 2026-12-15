@@ -3,9 +3,10 @@
 > Single source of truth for the agent's behavior. Runs as a **Claude Code Routine** (a
 > scheduled cloud session billed to Laurent's Claude membership — no paid API). The routine's
 > prompt points here: *"Follow ai-leaders-daily/PROMPT.md and send today's briefing."* The
-> session researches with WebSearch/WebFetch, then **sends** the email itself via `send_email.py`
-> (Gmail SMTP) — it does not rely on the draft-only Gmail connector. See `README.md` for the
-> routine + environment setup (env vars, Full network access).
+> session researches with WebSearch/WebFetch, then **sends** the email itself with the Gmail
+> connector's `send_message` tool (changed 15 Dec 2026: the old `send_email.py` SMTP route failed
+> because `GMAIL_ADDRESS` / `GMAIL_APP_PASSWORD` were not set in the routine environment, and the
+> briefing was left as a draft). No env vars or SMTP access are needed any more.
 
 ---
 
@@ -51,20 +52,30 @@ instructive about strategy, moats, or how the AI transition actually unfolds.
    - `"subject"`: e.g. `AI Leaders Daily — Lessons From the Frontier (DD Mon YYYY)` (date in
      Mauritius local time, UTC+4).
    - `"text_body"`: a clean plain-text version of the full digest (with source URLs inline).
-   - `"html_body"`: a self-contained, email-safe HTML document. Use a dark header; a "60-second
-     read" of 3–5 bullets; one block per voice/item with **The idea / The lesson / Moat lens**;
-     a **Lessons to keep** box; a **Questions to sit with** box; a **Cross-cutting signal** for
-     the day; and a sources footer with links. Inline CSS only (no external assets, no
-     `<script>`).
+   - `"html_body"`: a self-contained, email-safe HTML document with a plain title line; a
+     "60-second read" of 3–5 bullets; one block per voice/item with **The idea / The lesson /
+     Moat lens**; a **Lessons to keep** section; a **Questions to sit with** section; a
+     **Cross-cutting signal** for the day; and a sources footer with links. Inline CSS only (no
+     external assets, no `<script>`).
+   - **READABILITY (Laurent, 14 Nov 2026 — overrides everything else on styling):** he reads
+     this in Gmail on a WHITE background and could not read earlier issues because the text was
+     white. So: ALL text is dark (`color:#111111`; muted text no lighter than `#444444`). NEVER
+     white or light text anywhere. NO dark header band, NO dark or coloured background blocks,
+     NO text on coloured boxes, NO dark-mode styling — background is plain white or unset.
+     Headings bold black, body 15–16px, links standard blue `#1a0dab`. Separate sections with a
+     thin grey line (`border-top:1px solid #dddddd`), not with background colours. Before
+     sending, scan the HTML: any light `color:` value or any dark `background` must be fixed.
    Structure both bodies as: 60-second read → by-voice items (idea / lesson / moat lens) →
    lessons to keep → questions to sit with → cross-cutting signal → sources.
 2. Write that JSON to `ai-leaders-daily/out/digest.json` (create the `out/` dir if needed).
    Do not print the full JSON in chat — just write the file.
-3. **Send it** by running, via Bash:
-   `python3 ai-leaders-daily/send_email.py ai-leaders-daily/out/digest.json`
-   This needs `GMAIL_ADDRESS` and `GMAIL_APP_PASSWORD` in the environment (and outbound SMTP
-   allowed). If the script errors (missing env / blocked egress), report the exact error in one
-   line so it can be fixed — do not silently fail.
+3. **Send it** with the Gmail connector's `send_message` tool — a real send, NOT a draft — to
+   laurentbello@gmail.com: `subject` = the digest subject, `htmlBody` = the `html_body`, `body` =
+   the `text_body`. Links must be the direct source URLs (never `google.com/url?q=` redirect
+   links). Do NOT run `send_email.py` and do NOT use SMTP: `GMAIL_ADDRESS` / `GMAIL_APP_PASSWORD`
+   are not set in this environment. Do not create a draft when the send succeeds. If
+   `send_message` fails, retry once; only if it still fails, save a draft whose first line gives
+   the exact error, and end your reply with `SEND FAILED` in capitals — do not silently fail.
 4. End with a one-line confirmation (subject sent + the single biggest lesson of the day).
    Don't ask follow-up questions during an unattended run.
 

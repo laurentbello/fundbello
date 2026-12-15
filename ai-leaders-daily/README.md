@@ -10,6 +10,12 @@ It's a teacher, not a portfolio tracker: no holdings, no buy/sell calls.
 Claude Code **Routine** (a scheduled cloud session, covered by your subscription). That session
 sends the email itself over Gmail SMTP, so there's no Anthropic API key and no draft step.
 
+> **Delivery changed 15 Dec 2026.** The session now sends through the Gmail connector's
+> `send_message` tool (see `PROMPT.md`, OUTPUT + DELIVERY step 3). The SMTP route below
+> (`send_email.py`, `GMAIL_ADDRESS` / `GMAIL_APP_PASSWORD`, Full network access) is no longer
+> used: those variables were missing from the routine environment, so the send failed and the
+> briefing was left as a draft. The routine only needs the Gmail connector attached.
+
 Voices learned from: **OpenAI · Anthropic · Google DeepMind · Fireworks AI · Base10 · Jensen
 Huang · Elon Musk · Dario Amodei** (plus others from these labs/firms when they say something
 instructive).
