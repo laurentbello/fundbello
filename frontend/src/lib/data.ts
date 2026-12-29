@@ -154,7 +154,7 @@ const FUND_META: Record<
   }
 > = {
   "Akre Capital Management, LLC": { slug: "akre-capital", display: "Akre Capital Management", manager: "John Neff", tier: "read-only" },
-  "AdvisorShares Focused Equity ETF": { slug: "elfenbein", display: "Crossing Wall Street Buy List (CWS ETF)", manager: "Eddy Elfenbein", note: "Holdings published by the fund itself (AdvisorShares Focused Equity ETF, ticker CWS), not a 13F. The list is 25 stocks, locked for the year with five changed each year. Share counts also move as money enters or leaves the ETF, so only new names and names sold are shown as moves." },
+  "AdvisorShares Focused Equity ETF": { slug: "elfenbein", display: "Crossing Wall Street Buy List (CWS ETF)", manager: "Eddy Elfenbein", tier: "read-only", note: "Holdings published by the fund itself (AdvisorShares Focused Equity ETF, ticker CWS), not a 13F. The list is 25 stocks, locked for the year with five changed each year. Share counts also move as money enters or leaves the ETF, so only new names and names sold are shown as moves." },
   "AltaRock Partners LP": { slug: "altarock-partners", display: "AltaRock Partners", manager: "Mark Massey", tier: "clone" },
   "Altimeter Capital Management, LP": { slug: "altimeter-capital", display: "Altimeter Capital", manager: "Brad Gerstner", tier: "read-only" },
   "Atreides Management, LP": { slug: "atreides-management", display: "Atreides Management", manager: "Gavin Baker", tier: "trader", note: "Long/short book with index hedges; the 13F shows roughly half the exposure and turns over most names each quarter." },
