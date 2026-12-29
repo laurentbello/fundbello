@@ -1,4 +1,5 @@
-import rawHoldings from "@/data/holdings.json";
+import sheetHoldings from "@/data/holdings.json";
+import etfHoldings from "@/data/etf-holdings.json";
 import rawSectors from "@/data/sectors.json";
 import rawModels from "@/data/models.json";
 import rawHistory from "@/data/history.json";
@@ -45,7 +46,10 @@ export function rollUpModels(sectors: SectorSlice[]): SectorSlice[] {
   return [...map.values()].sort((a, b) => b.weight - a.weight);
 }
 
-/** One row of the synced Google Sheet (see scripts/sync-data.mjs). */
+/**
+ * One holding at one date: a row of the synced Google Sheet
+ * (scripts/sync-data.mjs) or of an ETF's own file (scripts/sync-etf.mjs).
+ */
 interface SheetRow {
   ticker: string;
   company: string;
@@ -60,6 +64,16 @@ interface SheetRow {
   fund: string;
   snapshot: string; // ISO date of the quarterly snapshot
 }
+
+/**
+ * Everything the site shows. ETF rows are dated the day the issuer published
+ * them, so they run ahead of the quarterly filings: the headline quarter, and
+ * whether a manager is up to date, are therefore read from the sheet alone.
+ */
+const rawHoldings: SheetRow[] = [
+  ...(sheetHoldings as SheetRow[]),
+  ...(etfHoldings as SheetRow[]),
+];
 
 export type HoldingAction = "new" | "add" | "trim" | "hold" | "exit";
 
@@ -140,6 +154,7 @@ const FUND_META: Record<
   }
 > = {
   "Akre Capital Management, LLC": { slug: "akre-capital", display: "Akre Capital Management", manager: "John Neff", tier: "read-only" },
+  "AdvisorShares Focused Equity ETF": { slug: "elfenbein", display: "Crossing Wall Street Buy List (CWS ETF)", manager: "Eddy Elfenbein", note: "Holdings published by the fund itself (AdvisorShares Focused Equity ETF, ticker CWS), not a 13F. The list is 25 stocks, locked for the year with five changed each year. Share counts also move as money enters or leaves the ETF, so only new names and names sold are shown as moves." },
   "AltaRock Partners LP": { slug: "altarock-partners", display: "AltaRock Partners", manager: "Mark Massey", tier: "clone" },
   "Altimeter Capital Management, LP": { slug: "altimeter-capital", display: "Altimeter Capital", manager: "Brad Gerstner", tier: "read-only" },
   "Atreides Management, LP": { slug: "atreides-management", display: "Atreides Management", manager: "Gavin Baker", tier: "trader", note: "Long/short book with index hedges; the 13F shows roughly half the exposure and turns over most names each quarter." },
@@ -242,11 +257,6 @@ function actionFor(row: SheetRow): HoldingAction {
  * Older snapshots feed QoQ change, the trend sparkline and position history.
  */
 function buildInvestors(rows: SheetRow[]): Investor[] {
-  const globalLatest = rows.reduce(
-    (max, r) => (r.snapshot > max ? r.snapshot : max),
-    "",
-  );
-
   // Not every manager reports on the same day: 13F filers use the calendar
   // quarter-end, while funds disclosing as "Aggregate MFs" file off-cycle.
   // Staleness is therefore judged by quarter, and the date is surfaced for
@@ -394,7 +404,7 @@ function buildInvestors(rows: SheetRow[]): Investor[] {
         .reduce((sum, r) => sum + (r.weightPct ?? 0), 0),
       asOf: latest,
       quarterLabel: quarterLabel(latest),
-      isLatest: quarterKey(latest) === quarterKey(globalLatest),
+      isLatest: quarterKey(latest) >= quarterKey(LATEST_SNAPSHOT),
       offCycle: usualDate.get(quarterKey(latest)) !== latest,
       trend: snapshots.map(totalFor),
       holdings,
@@ -509,16 +519,16 @@ export function aggregateSectors(): SectorSlice[] {
   return [...map.values()].sort((a, b) => b.weight - a.weight);
 }
 
-export const investors: Investor[] = buildInvestors(rawHoldings as SheetRow[]);
-
 /** Newest snapshot anywhere in the sheet — the quarter the site headlines. */
 export const LATEST_SNAPSHOT =
-  (rawHoldings as SheetRow[])
+  (sheetHoldings as SheetRow[])
     .map((r) => r.snapshot)
     .sort()
     .at(-1) ?? "2026-03-30";
 
 export const LATEST_QUARTER = quarterLabel(LATEST_SNAPSHOT);
+
+export const investors: Investor[] = buildInvestors(rawHoldings);
 
 export function getInvestor(slug: string): Investor | undefined {
   return investors.find((i) => i.slug === slug);
@@ -736,7 +746,10 @@ function buildHistories(rows: SheetRow[]): Map<string, PositionHistory> {
           const isNew =
             i > 0 && !filed
               ? !heldLast
-              : changePct === 100 || (!filed && row.sharesChange == null);
+              : changePct === 100 ||
+                (!filed &&
+                  row.filingType !== "ETF holdings" &&
+                  row.sharesChange == null);
           const action: HoldingAction = carried
             ? "hold"
             : isNew
@@ -840,7 +853,7 @@ function buildHistories(rows: SheetRow[]): Map<string, PositionHistory> {
   return out;
 }
 
-const histories = buildHistories(rawHoldings as SheetRow[]);
+const histories = buildHistories(rawHoldings);
 
 /** Every (manager, security) pair the sheet has ever reported. */
 export function positionHistoryParams(): { slug: string; ticker: string }[] {

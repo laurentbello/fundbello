@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { activityLog, ACTIVITY_QUARTERS } from "@/lib/data";
+import { activityLog, ACTIVITY_QUARTERS, LATEST_QUARTER } from "@/lib/data";
 import Reveal from "@/components/Reveal";
 import ActivityExplorer from "@/components/ActivityExplorer";
 
@@ -34,7 +34,7 @@ export default function ActivityPage() {
         </p>
       </Reveal>
       <Reveal delay={100} className="mt-12">
-        <ActivityExplorer events={activityLog} quarters={ACTIVITY_QUARTERS} />
+        <ActivityExplorer events={activityLog} quarters={ACTIVITY_QUARTERS} initialQuarter={LATEST_QUARTER} />
       </Reveal>
     </div>
   );

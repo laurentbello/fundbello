@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "sync-data": "node scripts/sync-data.mjs"
+    "sync-data": "node scripts/sync-data.mjs",
+    "sync-etf": "node scripts/sync-etf.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.17.0",

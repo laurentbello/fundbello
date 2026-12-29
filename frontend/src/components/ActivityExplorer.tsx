@@ -66,11 +66,16 @@ const PAGE = 100;
 export default function ActivityExplorer({
   events,
   quarters,
+  initialQuarter,
 }: {
   events: ActivityEvent[];
   quarters: { key: string; label: string }[];
+  /** Label of the quarter to open on; the newest one if it is not listed. */
+  initialQuarter?: string;
 }) {
-  const [quarter, setQuarter] = useState<string>(quarters[0]?.key ?? "all");
+  const [quarter, setQuarter] = useState<string>(
+    (quarters.find((q) => q.label === initialQuarter) ?? quarters[0])?.key ?? "all",
+  );
   const [side, setSide] = useState<Side>("all");
   const [tier, setTier] = useState<Tier | "all">("all");
   const [query, setQuery] = useState("");

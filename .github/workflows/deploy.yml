@@ -36,6 +36,10 @@ jobs:
         run: |
           npm run sync-data || echo "::warning::Sheet sync failed — building with last committed holdings.json"
 
+      - name: Refresh ETF holdings
+        working-directory: frontend
+        run: npm run sync-etf
+
       - name: Build static site
         working-directory: frontend
         env:

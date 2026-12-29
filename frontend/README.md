@@ -27,6 +27,15 @@ Main tab still decides the current holdings. If the tab cannot be read the
 committed `history.json` is used. Managers who file no 13F, and holdings taken
 from other sources, fall back to the Main tab's own snapshots.
 
+### Funds followed through an ETF
+
+Eddy Elfenbein's Buy List comes from the holdings file AdvisorShares publishes
+for its ETF (CWS), not from the sheet. `npm run sync-etf` writes it to
+`src/data/etf-holdings.json`, one snapshot per quarter; the deploy runs it too
+and keeps the committed file if the download fails. The deploy does not commit
+what it downloads, so commit a refreshed file once a year after the late-December
+list change to keep that year's buys and sells on record.
+
 ## Deployment
 
 The site deploys to GitHub Pages via `.github/workflows/deploy.yml`. Every

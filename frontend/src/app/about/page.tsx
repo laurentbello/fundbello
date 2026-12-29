@@ -45,6 +45,11 @@ export default function AboutPage() {
           or already out of date.
         </p>
         <p>
+          Eddy Elfenbein&apos;s Buy List is followed through the ETF that runs
+          it, which publishes its own holdings, so its date can be later than
+          the quarterly filings.
+        </p>
+        <p>
           How businesses are grouped is explained on the{" "}
           <Link href="/classification" className="text-fg underline decoration-line underline-offset-4 hover:text-gold-soft">
             Method

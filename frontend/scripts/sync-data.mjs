@@ -14,6 +14,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseCsv, toNumber } from "./csv.mjs";
 
 const SHEET_ID = "1cMno13PITLQpnIyl7fCKT436nDSC26X51fGdMur9eGI";
 const GID = "0";
@@ -39,58 +40,10 @@ const OUT = join(
   "holdings.json",
 );
 
-/** Minimal CSV parser handling quoted fields with commas and newlines. */
-function parseCsv(text) {
-  const rows = [];
-  let row = [];
-  let field = "";
-  let inQuotes = false;
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i];
-    if (inQuotes) {
-      if (ch === '"') {
-        if (text[i + 1] === '"') {
-          field += '"';
-          i++;
-        } else {
-          inQuotes = false;
-        }
-      } else {
-        field += ch;
-      }
-    } else if (ch === '"') {
-      inQuotes = true;
-    } else if (ch === ",") {
-      row.push(field);
-      field = "";
-    } else if (ch === "\n" || ch === "\r") {
-      if (ch === "\r" && text[i + 1] === "\n") i++;
-      row.push(field);
-      field = "";
-      rows.push(row);
-      row = [];
-    } else {
-      field += ch;
-    }
-  }
-  if (field !== "" || row.length) {
-    row.push(field);
-    rows.push(row);
-  }
-  return rows;
-}
-
 const MONTHS = {
   Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6,
   Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12,
 };
-
-function toNumber(s) {
-  const t = (s ?? "").replace(/[$,%\s]/g, "");
-  if (t === "" || t === "-") return null;
-  const n = Number(t);
-  return Number.isFinite(n) ? n : null;
-}
 
 /** "30-Dec-25" -> "2025-12-30" */
 function toIsoDate(s) {

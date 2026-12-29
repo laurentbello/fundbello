@@ -42,13 +42,8 @@ export default function Home() {
   // Only moves from the newest quarter. Managers still on an older filing
   // must not be shown under the newest-quarter heading (that mislabels
   // stale moves as fresh ones).
-  const newestAsOf = investors.reduce(
-    (m, inv) => (inv.asOf > m ? inv.asOf : m),
-    "",
-  );
-  const newestQuarter = quarterLabel(newestAsOf);
   const recentMoves = investors
-    .filter((inv) => quarterLabel(inv.asOf) === newestQuarter)
+    .filter((inv) => quarterLabel(inv.asOf) === LATEST_QUARTER)
     .flatMap((inv) =>
       inv.activity.map((a) => ({
         investor: inv,
